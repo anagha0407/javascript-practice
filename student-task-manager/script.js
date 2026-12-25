@@ -6,7 +6,19 @@ btn.addEventListener("click",function(){
         document.getElementById("msg").textContent="please enter a task";
         return;
     }
+    document.getElementById("msg").textContent="";
     let task=document.createElement("li");
-    task.textContent=taskinput.value;
+    let delbtn=document.createElement("button");
+    delbtn.textContent="Delete";
+    delbtn.addEventListener("click",function(){
+        event.stopPropagation();
+        task.remove();
+    })
+    task.textContent=taskinput.value.trim();
+    task.append(delbtn);
     tasklist.append(task);
+    task.addEventListener("click",function(){
+        task.classList.toggle("completed");
+    })
+    taskinput.value="";
 });
